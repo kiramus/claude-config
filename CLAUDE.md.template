@@ -1,0 +1,72 @@
+# Project: [PROJECT NAME]
+
+<!-- One sentence: what does this project do and who uses it? -->
+
+## Tech Stack
+
+- **Language**: [e.g. Python 3.12 / Node 20 / Rust 1.78]
+- **Framework**: [e.g. FastAPI / Nuxt 3 / Axum]
+- **Package manager**: [npm / pip / cargo / pnpm]
+- **Test runner**: [pytest / vitest / cargo test]
+- **Build**: [e.g. `npm run build` / `cargo build --release`]
+
+## Repository Layout
+
+<!-- Brief description of the top-level folders that matter for Claude -->
+
+## Development Setup
+
+How to get the project running locally. Commands Claude can run directly.
+
+```bash
+[install command]
+[dev server command]
+[test command]
+```
+
+## Coding Standards
+
+- [Language style guide reference, e.g. PEP 8, Airbnb JS]
+- [Naming conventions: files, variables, functions, classes]
+- [Import ordering rules]
+- [Comment/docstring policy]
+
+## Git Conventions
+
+- **Commit messages**: [conventional commits / simple imperative / project format]
+- **Branch naming**: [feature/xxx, fix/xxx, etc.]
+- **Do NOT mention AI/Claude in commits** — commits should reflect human decision and authorship
+- [PR/merge strategy]
+
+## What Claude Should Never Do
+
+<!-- Hard rules. Be specific. -->
+
+- Never run [dangerous command]
+- Never commit directly to `main`
+- Never modify `[protected files or dirs]` without explicit instruction
+
+## Testing Policy
+
+- Always run tests before declaring a task done
+- [Minimum coverage expectations]
+- [How to run specific test suites]
+
+## Key Files and Patterns
+
+<!-- Point Claude to the files it will need most often, and explain non-obvious patterns -->
+
+- `[path/to/key/file]` — [why it matters]
+- [Pattern: e.g. "all API routes are in src/routes/, follow the pattern in users.ts"]
+
+## Project-Specific Permissions
+
+<!-- Document any permissions added to .claude/settings.json beyond the defaults -->
+
+- `Bash(npm run dev)` — allowed, starts local dev server
+- [others]
+
+## Session Notes
+
+<!-- Ephemeral notes that help Claude orient quickly at the start of a session.
+     Update this section freely. It does not need to be permanent. -->

@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//f/audio-ai-enhancer/**)"
+    ]
+  }
+}
