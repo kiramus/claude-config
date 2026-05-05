@@ -103,6 +103,59 @@ Hooks are configured in `.claude/settings.json` and reference the submodule path
 
 Hook logs are written to `.claude/hook-log.jsonl` and session summaries to `.claude/sessions/`.
 
+## Integrations
+
+This repo includes pre-configured integrations for enhanced Claude Code functionality:
+
+### Context7 (MCP Server)
+
+[Context7](https://context7.com) provides up-to-date documentation for libraries and frameworks via MCP.
+
+**What it does:** When you add "use context7" to a prompt, Claude automatically fetches current library documentation instead of relying on training data.
+
+**Example:**
+```
+How do I use React Server Components? use context7
+```
+
+**Configuration:** Set in `.mcp.json` (copied to your project during setup). Runs via `npx @upstash/context7-mcp@latest`.
+
+**Optional API key:** For higher rate limits, get a free key at https://context7.com/dashboard (format: `ctx7sk_...`) and modify `.mcp.json`:
+```json
+{
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest", "--api-key", "ctx7sk_YOUR_KEY"]
+    }
+  }
+}
+```
+
+### Superpowers (Claude Code Plugin)
+
+[Superpowers](https://github.com/obra/superpowers) is a structured engineering workflow plugin that enforces discipline before coding.
+
+**What it does:** Prevents jumping straight to code by enforcing these phases in order:
+1. Brainstorming (clarify requirements)
+2. Spec writing (document design)
+3. Planning (break into tasks)
+4. TDD (write tests first)
+5. Implementation (subagent-driven)
+6. Code review (automated peer review)
+7. Finalization (merge & cleanup)
+
+**Available commands:**
+- `/superpowers:brainstorm` — Socratic questioning on requirements
+- `/superpowers:write-plan` — Break work into 2–5 minute micro-tasks
+- `/superpowers:execute-plan` — Run tasks with verification
+- `/superpowers:request-review` — Trigger code review subagent
+- (and more — see `/help` for full list)
+
+**Auto-enabled:** Superpowers is enabled by default in `settings.json` via `enabledPlugins`. It's also available via `/plugin` system if you want to install it manually.
+
+---
+
 ## File Reference
 
 ### Root files
@@ -111,8 +164,9 @@ Hook logs are written to `.claude/hook-log.jsonl` and session summaries to `.cla
 |------|---------|
 | `README.md` | This file |
 | `setup.ps1` | One-time integration script |
-| `settings.json` | Baseline permissions and hooks config |
+| `settings.json` | Baseline permissions, hooks, and plugins config |
 | `CLAUDE.md.template` | Project guidelines template |
+| `.mcp.json` | MCP servers configuration (Context7) |
 
 ### Directories
 

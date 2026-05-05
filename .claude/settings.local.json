@@ -3,7 +3,15 @@
     "allow": [
       "Read(//f/audio-ai-enhancer/**)",
       "Bash(git add *)",
-      "Bash(git commit -m 'Add statusline configuration *)"
+      "Bash(git commit -m 'Add statusline configuration *)",
+      "WebSearch",
+      "WebFetch(domain:www.claudesuperpowers.com)",
+      "WebFetch(domain:mcpmarket.com)",
+      "WebFetch(domain:glama.ai)",
+      "WebFetch(domain:deepwiki.com)",
+      "WebFetch(domain:claude.com)",
+      "WebFetch(domain:ice-ice-bear.github.io)",
+      "Bash(git commit -m 'Add Context7 MCP server and Superpowers plugin integration *)"
     ]
   }
 }

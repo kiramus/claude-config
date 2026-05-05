@@ -105,6 +105,28 @@ if (Test-Path $sourceStatusline) {
     Write-Warning "statusline.ps1 not found in submodule"
 }
 
+# Copy .mcp.json
+Write-Status "Copying MCP configuration..."
+$sourceMcpJson = Join-Path $submodulePath ".mcp.json"
+$targetMcpJson = Join-Path $projectRoot ".mcp.json"
+
+if (Test-Path $sourceMcpJson) {
+    if (Test-Path $targetMcpJson) {
+        $response = Read-Host ".mcp.json already exists. Overwrite? (y/n)"
+        if ($response -eq "y") {
+            Copy-Item $sourceMcpJson $targetMcpJson -Force
+            Write-Success "Updated .mcp.json"
+        } else {
+            Write-Warning "Skipped .mcp.json"
+        }
+    } else {
+        Copy-Item $sourceMcpJson $targetMcpJson
+        Write-Success "Copied .mcp.json"
+    }
+} else {
+    Write-Warning ".mcp.json not found in submodule"
+}
+
 # Copy commands
 Write-Status "Copying commands..."
 $sourceCommands = Join-Path $submodulePath "commands"
