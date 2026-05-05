@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Read(//f/audio-ai-enhancer/**)"
+      "Read(//f/audio-ai-enhancer/**)",
+      "Bash(git add *)",
+      "Bash(git commit -m 'Add statusline configuration *)"
     ]
   }
 }

@@ -27,6 +27,12 @@
     "CLAUDE_PROJECT_LANG": "",
     "CLAUDE_COMMIT_STYLE": "conventional"
   },
+  "statusLine": {
+    "type": "command",
+    "command": "powershell -NonInteractive -File .claude-config/statusline.ps1",
+    "refreshInterval": 2,
+    "hideVimModeIndicator": false
+  },
   "hooks": {
     "PreToolUse": [
       {

@@ -93,6 +93,18 @@ if (Test-Path $targetSettings) {
     Write-Success "Copied .claude/settings.json"
 }
 
+# Copy statusline script
+Write-Status "Copying statusline script..."
+$sourceStatusline = Join-Path $submodulePath "statusline.ps1"
+$targetStatusline = Join-Path $claudeDir "statusline.ps1"
+
+if (Test-Path $sourceStatusline) {
+    Copy-Item $sourceStatusline $targetStatusline -Force
+    Write-Success "Copied statusline.ps1"
+} else {
+    Write-Warning "statusline.ps1 not found in submodule"
+}
+
 # Copy commands
 Write-Status "Copying commands..."
 $sourceCommands = Join-Path $submodulePath "commands"
